@@ -9,7 +9,7 @@
 
 이번 과제는 GitHub에 있는 오픈소스 프로젝트를 내 컴퓨터로 가져와서, Conda 가상환경을 만들고 직접 이미지를 분류해 보는 것이다.
 
-사용한 프로젝트는 [PyTorch Image Models(timm)](https://github.com/huggingface/pytorch-image-models)로, 여러 이미지 모델과 학습·추론용 코드가 들어 있는 라이브러리다. 모델은 `mobilenetv3_large_100`을 썼다. 가벼운 모델이라 CPU로도 돌릴 수 있다. 사전학습 가중치는 ImageNet의 1,000개 클래스를 기준으로 하므로 분류할 이미지도 이 범위에서 골라야 한다.
+여러 이미지 모델과 학습·추론용 코드가 들어 있는 라이브러리다. 모델은 mobilenetv3_large_100을 썼다. 사전학습 가중치는 ImageNet의 1,000개 클래스를 기준으로 하므로 분류할 이미지도 이 범위에서 골라야 한다.
 
 ## 2. 실습 목표
 
@@ -49,11 +49,11 @@ cd pytorch-image-models
 
 ![프로젝트 복제](screenshots/02_clone.png)
 
-`done` 메시지가 뜨면서 파일이 모두 받아졌다.
+`done` 메시지가 뜨고 파일이 모두 clone 되었다.
 
 ### 3.3 패키지 설치
 
-`requirements.txt`에 적힌 패키지를 한 번에 설치했다.
+`requirements.txt`에 적힌 패키지를 설치했다.
 
 ```bash
 pip install -r requirements.txt
@@ -61,7 +61,7 @@ pip install -r requirements.txt
 
 ![requirements 설치](screenshots/03_requirements.png)
 
-추론에 필요한 `pandas`는 따로 설치했다.
+pandas를 따로 설치해줬다.
 
 ```bash
 pip install pandas
@@ -113,7 +113,7 @@ python inference.py --data-dir ./images --model mobilenetv3_large_100 --pretrain
 | 4 | <img src="images/img4.png" width="100"> | jacamar  | jacamar | 85.47% | O |
 | 5 | <img src="images/img5.png" width="100"> | fiddler crab | fiddler crab | 96.67% | O |
 
-전체 5개 이미지 중 5개가 Top-1 예측에서 정답이었다.
+이미지 5개 모두 Top-1 예측에서 정답이었다.
 
 ## 4. 결과 고찰
 
@@ -123,7 +123,6 @@ python inference.py --data-dir ./images --model mobilenetv3_large_100 --pretrain
 |---|---|
 | `conda create -n 이름 python=3.12` | 지정한 이름과 Python 버전으로 가상환경을 생성한다. |
 | `conda activate 이름` | 해당 가상환경을 활성화한다. |
-| `git clone 주소` | 원격 저장소를 로컬 환경으로 복제한다. |
 | `pip install -r requirements.txt` | 파일에 명시된 패키지를 설치한다. |
 | `--data-dir` | 분류할 이미지가 있는 폴더를 지정한다. |
 | `--model` | 사용할 모델을 지정한다. |
@@ -141,8 +140,8 @@ python inference.py --data-dir ./images --model mobilenetv3_large_100 --pretrain
 
 ### 4.3 어려웠던 점과 해결 방법
 
-처음에는 `requirements.txt`만 설치하면 준비가 끝나는 줄 알았는데, `pandas`는 따로 설치해야 했다. 목록에 있는 것만 믿지 말고 실행에 필요한 패키지가 더 있는지 확인해야겠다고 생각했다. 명령어에 옵션이 많은 것도 처음엔 복잡해 보였지만, 하나씩 뜻을 찾아보니 어떤 일을 하는지 이해할 수 있었다.
+처음에 아무런 의심없이 `requirements.txt`만 설치했다가 오류가 발생했다. 이후 `pandas`를 따로 설치해주어 문제를 해결하였다. 목록에 있는 것만 믿지 말고 실행에 필요한 패키지가 더 있는지 확인해야겠다고 생각했다. 명령어에 옵션이 많은 것도 처음엔 복잡해 보였지만 하나씩 뜻을 찾아보는 과정을 통해 어떤 일을 하는지 이해할 수 있었다.
 
 ### 4.4 느낀 점
 
-남이 만든 프로젝트를 가져와서 내가 고른 이미지로 직접 돌려 보니 생각보다 재미있었다. 가상환경을 따로 만들어 두면 다른 작업에 영향을 주지 않고 마음 편히 패키지를 설치할 수 있다는 점도 와닿았다. 결과를 볼 때 1순위만 보지 않고 다른 후보의 확률까지 비교해 보니, 모델이 어떤 대상을 헷갈려 하는지 보이는 것이 신기했다. 다음에는 비슷하게 생긴 대상이나 배경이 복잡한 사진도 넣어 보고 싶다.
+남이 만든 프로젝트를 가져와서 내가 고른 이미지로 직접 돌려 보니 생각보다 재미있었다. 가상환경을 따로 만들어 두면 다른 작업에 영향을 주지 않고 마음 편히 패키지를 설치할 수 있다는 점도 와닿았다. 결과를 볼 때 1순위만 보지 않고 다른 후보의 확률까지 비교해 보니 모델이 어떤 대상을 헷갈려 하는지 보이는 것이 신기했다. 다음에는 비슷하게 생긴 대상이나 배경이 복잡한 사진도 넣어 보고 싶다.
